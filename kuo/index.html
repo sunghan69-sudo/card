@@ -121,15 +121,15 @@ body{padding-bottom:92px}
 :root{--blue:#1E9A4B;--blue-d:#13763A;--blue-l:#EAF6EE;--ink:#1E2A22;--mute:#5F6B63;--line:#E1E8E3}
 body{background:#F2F5F2}
 .hero{position:relative;border-radius:22px;overflow:hidden;background:#fff;min-height:0;box-shadow:0 18px 40px -24px rgba(19,118,58,.45)}
-.hero .band{background:linear-gradient(100deg,#F6E43C,#F2D927);padding:18px 22px 16px;display:flex;align-items:center;gap:14px}
+.hero .band{background:linear-gradient(110deg,#B88A2E 0%,#E3C77A 45%,#F3E2AE 60%,#C99A3E 100%);padding:18px 22px 16px;display:flex;align-items:center;gap:14px}
 .hero .band .tree{width:54px;height:44px;border-radius:50% 50% 8px 8px;background:radial-gradient(circle at 50% 35%,#3FB15F,#16843D);position:relative}
 .hero .band .tree::after{content:"";position:absolute;left:50%;bottom:-8px;width:8px;height:14px;margin-left:-4px;background:#16843D;border-radius:2px}
-.hero .band small{display:block;font-size:12px;color:#3A3A2A;letter-spacing:.1em}
-.hero .band b{display:block;font-size:26px;font-weight:900;letter-spacing:.24em;color:#2B2B22}
-.hero .body{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;padding:18px 20px 20px}
+.hero .band small{display:block;font-size:12px;color:#4A3A12;letter-spacing:.1em}
+.hero .band b{display:block;font-size:26px;font-weight:900;letter-spacing:.24em;color:#3A2C0C}
+.hero .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:18px 20px 20px}
 .hero .cred{font-size:11.5px;color:#9A7B2E;line-height:1.75;font-weight:700}
-.hero .who{margin-top:16px}.hero .who small{display:block;font-size:12px;color:var(--mute);letter-spacing:.14em}
-.hero .who b{display:block;font-size:30px;font-weight:900;letter-spacing:.22em;margin-top:2px}
+.hero .who{margin:-4px 20px 0;padding:12px 0 18px;border-top:1px solid #EFE6CF;display:flex;align-items:baseline;gap:8px;white-space:nowrap}.hero .who small{font-size:13px;color:var(--mute);letter-spacing:.1em;font-weight:700}
+.hero .who b{font-size:30px;font-weight:900;letter-spacing:.2em}
 .hero .co b{display:block;font-size:14.5px;font-weight:700;letter-spacing:.02em}
 .hero .co .dept{font-size:12.5px;font-weight:700;margin-top:2px}
 .hero .co ul{list-style:none;margin-top:10px}.hero .co li{font-size:11.5px;display:flex;gap:6px;margin-top:4px;color:#2B332D}
@@ -140,7 +140,7 @@ body{background:#F2F5F2}
 .box h4{font-size:13px;color:var(--blue-d);margin:14px 0 8px;display:flex;align-items:center;gap:6px}.box h4:first-child{margin-top:0}
 .box h4::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--blue)}
 .dots{list-style:none}.dots li{font-size:13.5px;padding:5px 0 5px 14px;position:relative}.dots li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
-.dock .line{background:#C9A227!important}
+.dock .line{background:linear-gradient(110deg,#B88A2E,#D9B864)!important}
 </style>
 </head>
 <body>
@@ -151,7 +151,6 @@ body{background:#F2F5F2}
     <div class="body">
       <div>
         <div class="cred">MDRT 百萬圓桌會員<br>人身／財產／外幣<br>投資型／證券共銷<br>保險業務員資格測驗合格</div>
-        <div class="who"><small>業務襄理</small><b>郭祈足</b></div>
       </div>
       <div class="co">
         <b>國泰人壽保險股份有限公司</b>
@@ -160,6 +159,7 @@ body{background:#F2F5F2}
         <ul><li><i>電話</i>04-7224556</li><li><i>傳真</i>04-7232420</li><li><i>信箱</i>jill511@cathaylife.com.tw</li><li><i>地址</i>500 彰化市中山路二段521號6樓</li></ul>
       </div>
     </div>
+    <div class="who"><b>郭祈足</b><small>業務襄理</small></div>
   </section>
 
   <div class="quick">
@@ -234,7 +234,7 @@ function shell(tag,title,body,footer){return {type:"bubble",size:"mega",
   footer:{type:"box",layout:"vertical",spacing:"sm",paddingAll:"14px",backgroundColor:"#F4F7F4",contents:footer}}}
 const B={
   card:{type:"bubble",size:"mega",
-    hero:{type:"image",url:CONFIG.CARD_URL+"card.jpg",size:"full",aspectRatio:"1116:894",aspectMode:"cover",action:{type:"uri",label:"看完整名片",uri:CONFIG.CARD_URL}},
+    hero:{type:"image",url:CONFIG.CARD_URL+"card.jpg",size:"full",aspectRatio:"1116:1107",aspectMode:"cover",action:{type:"uri",label:"看完整名片",uri:CONFIG.CARD_URL}},
     footer:{type:"box",layout:"horizontal",spacing:"sm",paddingAll:"14px",backgroundColor:"#F4F7F4",contents:[btn("打電話",TEL,true),btn("看完整名片",CONFIG.CARD_URL)]}},
   about:shell("01 關於我","郭祈足｜業務襄理",[T("國泰人壽・專招彰中通訊處",{size:"xs",color:MU}),T("MDRT 百萬圓桌會員",{weight:"bold",color:D}),T("人身／財產／外幣／投資型／證券共銷 保險業務員資格測驗合格",{size:"xs"})],[btn("看完整介紹",page("p1"),true)]),
   media:shell("02 社群","郭祈足的 Instagram",[T("@kuochitsu",{size:"sm",color:MU})],[btn("Instagram",IG,true)]),

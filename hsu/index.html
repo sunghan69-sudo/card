@@ -271,7 +271,6 @@ const liffInit=(async()=>{try{if(window.liff&&CONFIG.LIFF_ID){await liff.init({l
   const q=new URLSearchParams(location.search);if(q.get("p"))showTab(q.get("p"));const k=q.get("share");if(k&&liffReady&&liff.isInClient())share(k==="1"?"card":k);})();
 async function share(k){await liffInit;
   if(liffReady&&liff.isApiAvailable("shareTargetPicker")){try{const r=await liff.shareTargetPicker(msgOf(k));if(r)toast("已分享："+NAME[k]);}catch(e){toast("分享沒有完成，請再試一次");}return;}
-  if(liffReady&&!inFrame&&!liff.isInClient()&&!liff.isLoggedIn()){liff.login({redirectUri:location.origin+location.pathname+"?share="+k});return}
   if(CONFIG.LIFF_ID){openOut(CONFIG.CARD_URL+"?share="+k);return}
   openOut("https://line.me/R/share?text="+encodeURIComponent("推薦你許仲緯（台灣房屋 信實文心）的電子名片 👉 "+CONFIG.CARD_URL+(k!=="all"&&k!=="card"?"?p="+({about:"p1",media:"p2",contact:"p3"})[k]:"")));}
 async function sendHere(k){await liffInit;

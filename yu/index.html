@@ -210,7 +210,6 @@ async function doShare(){
     try{const r=await liff.shareTargetPicker([FLEX]);if(r)toast("已傳送，謝謝幫我分享！");}catch(e){toast("分享沒有完成，請再試一次");}
     return;
   }
-  if(liffReady&&!inFrame&&!liff.isInClient()&&!liff.isLoggedIn()){liff.login({redirectUri:location.origin+location.pathname+"?share=1"});return}
   /* 在 CRM 內嵌、或其他瀏覽器：改到 LINE 打開名片並直接跳出選好友 */
   if(CONFIG.LIFF_ID){openOut(CONFIG.CARD_URL+"?share=1");return}
   openOut("https://line.me/R/share?text="+encodeURIComponent("推薦你"+CARD.name+"（永旭保險經紀人）的電子名片 👉 "+CONFIG.CARD_URL));

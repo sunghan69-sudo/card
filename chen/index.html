@@ -335,7 +335,6 @@ async function share(k){
     try{const r=await liff.shareTargetPicker(msgOf(k));if(r)toast("已分享："+NAME[k]);}catch(e){toast("分享沒有完成，請再試一次");}
     return;
   }
-  if(liffReady&&!inFrame&&!liff.isInClient()&&!liff.isLoggedIn()){liff.login({redirectUri:location.origin+location.pathname+"?share="+k});return}
   if(CONFIG.LIFF_ID){openOut(CONFIG.CARD_URL+"?share="+k);return}
 }
 async function sendHere(k){

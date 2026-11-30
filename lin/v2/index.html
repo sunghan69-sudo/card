@@ -154,7 +154,6 @@ async function doShare(){
     try{const r=await liff.shareTargetPicker([FLEX]);if(r)toast("已傳送，謝謝幫我分享！");}catch(e){toast("分享沒有完成，請再試一次");}
     return;
   }
-  if(liffReady&&!inFrame&&!liff.isInClient()&&!liff.isLoggedIn()){liff.login({redirectUri:location.origin+location.pathname+"?share=1"});return}
   if(CONFIG.LIFF_ID){openOut(CONFIG.CARD_URL+"?share=1");return}
   openOut("https://line.me/R/share?text="+encodeURIComponent("推薦你林子喨（泰豐科技・淨水設備）的電子名片 👉 "+CONFIG.CARD_URL));
 }

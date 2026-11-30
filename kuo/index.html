@@ -161,7 +161,7 @@ body{background:#F2F5F2}
     <div class="simple">
       <div class="who"><b>郭祈足</b><small>業務襄理</small></div>
       <div class="ph">0919-009-448</div>
-      <div class="org">國泰人壽保險股份有限公司<br>專招彰中通訊處</div>
+      <div class="org">國泰人壽保險股份有限公司<br>彰中通訊處</div>
     </div>
   </section>
 
@@ -179,7 +179,7 @@ body{background:#F2F5F2}
   <div class="pane on" id="p1">
     <div class="box">
       <h4>現任</h4>
-      <ul class="dots"><li>國泰人壽　業務襄理</li><li>專招彰中通訊處</li></ul>
+      <ul class="dots"><li>國泰人壽　業務襄理</li><li>彰中通訊處</li></ul>
       <h4>榮譽</h4>
       <div class="mdrtg" style="grid-template-columns:1fr"><div><b>MDRT 百萬圓桌會員</b><small>Million Dollar Round Table</small></div></div>
       <h4>專業資格</h4>
@@ -206,7 +206,7 @@ body{background:#F2F5F2}
   <button class="share1" data-k="contact">↗ 單獨分享「聯絡資訊」</button>
   </div>
 
-  <div class="foot">國泰人壽．專招彰中通訊處<br>郭祈足 業務襄理</div>
+  <div class="foot">國泰人壽．彰中通訊處<br>郭祈足 業務襄理</div>
 </div>
 
 <div class="dock">
@@ -239,7 +239,7 @@ const B={
   card:{type:"bubble",size:"mega",
     hero:{type:"image",url:"https://sunghan69-sudo.github.io/card/kuo/card.jpg",size:"full",aspectRatio:"1116:903",aspectMode:"cover",action:{type:"uri",label:"看完整名片",uri:CONFIG.CARD_URL}},
     footer:{type:"box",layout:"horizontal",spacing:"sm",paddingAll:"14px",backgroundColor:"#F4F7F4",contents:[btn("打電話",TEL,true),btn("看完整名片",CONFIG.CARD_URL)]}},
-  about:shell("01 關於我","郭祈足｜業務襄理",[T("國泰人壽・專招彰中通訊處",{size:"xs",color:MU}),T("MDRT 百萬圓桌會員",{weight:"bold",color:D}),T("人身／財產／外幣／投資型／證券共銷 保險業務員資格測驗合格",{size:"xs"})],[btn("看完整介紹",page("p1"),true)]),
+  about:shell("01 關於我","郭祈足｜業務襄理",[T("國泰人壽・彰中通訊處",{size:"xs",color:MU}),T("MDRT 百萬圓桌會員",{weight:"bold",color:D}),T("人身／財產／外幣／投資型／證券共銷 保險業務員資格測驗合格",{size:"xs"})],[btn("看完整介紹",page("p1"),true)]),
   media:shell("02 社群","郭祈足的 Instagram",[T("@kuochitsu",{size:"sm",color:MU})],[btn("Instagram",IG,true)]),
   contact:shell("03 聯絡我","郭祈足｜國泰人壽",[row("手機","0919-009-448"),row("電話","04-7224556"),row("Email","jill511@cathaylife.com.tw"),row("地址","彰化市中山路二段521號6樓")],[btn("打電話",TEL,true),btn("導航",CONFIG.MAP_URL)])
 };
@@ -270,7 +270,7 @@ sheet.onclick=e=>{const b=e.target.closest("[data-k]");if(b){sheet.classList.rem
 document.querySelectorAll(".share1").forEach(b=>b.onclick=()=>share(b.dataset.k));
 document.getElementById("bSend").onclick=()=>sendHere("all");
 document.getElementById("bVcf").onclick=()=>{
-  const v=["BEGIN:VCARD","VERSION:3.0","N:郭;祈足;;;","FN:郭祈足","ORG:國泰人壽保險股份有限公司;專招彰中通訊處","TITLE:業務襄理",
+  const v=["BEGIN:VCARD","VERSION:3.0","N:郭;祈足;;;","FN:郭祈足","ORG:國泰人壽保險股份有限公司;彰中通訊處","TITLE:業務襄理",
     "TEL;TYPE=CELL:0919-009-448","TEL;TYPE=WORK:04-7224556","TEL;TYPE=FAX:04-7232420","EMAIL:jill511@cathaylife.com.tw",
     "ADR;TYPE=WORK:;;中山路二段521號6樓;彰化市;彰化縣;500;台灣","URL:"+CONFIG.CARD_URL,"END:VCARD"].join("\r\n");
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard"}));a.download="郭祈足-國泰人壽.vcf";a.click();toast("已下載聯絡人檔，點開即可存入");}

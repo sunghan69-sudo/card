@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>郭祈足｜國泰人壽 LINE 電子名片</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{
+  --blue:#3B7BC4; --blue-d:#245A9A; --blue-dd:#163E6E; --blue-l:#EAF2FB;
+  --silver1:#F4F6F8; --silver2:#C9CFD6; --silver3:#E9ECEF; --ink:#1B2430; --mute:#5E6B7A; --line:#DCE3EC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF1F5;color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:16px 14px 40px}
+.top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;color:var(--mute);margin:2px 4px 12px}
+.top b{color:var(--blue-d)}
+
+/* ===== 主卡：藍底＋銀色流線 ===== */
+.hero{position:relative;border-radius:22px;overflow:hidden;background:var(--blue);min-height:300px;box-shadow:0 20px 40px -20px rgba(22,62,110,.6)}
+.hero svg.wave{position:absolute;inset:0;width:100%;height:100%}
+.brand{position:absolute;left:20px;top:18px;color:#fff}
+.yslogo{display:block;width:74px;height:auto;margin-bottom:6px}
+.mark{font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;letter-spacing:.22em;
+  background:linear-gradient(120deg,#fff,#cfd6de 45%,#fff 60%,#b9c2cc);-webkit-background-clip:text;color:transparent}
+.brand .co{font-size:15px;font-weight:700;margin-top:6px;letter-spacing:.08em}
+.brand .dept{font-size:12px;opacity:.9;letter-spacing:.2em}
+.mdrt{display:block;width:62px;margin-top:14px;opacity:.95}
+.badge{display:inline-block;margin-top:10px;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;padding:4px 8px;border:1px solid rgba(255,255,255,.7);border-radius:4px}
+.info{position:absolute;right:18px;bottom:20px;left:37%;text-align:left}
+.info .nm{font-size:30px;font-weight:900;letter-spacing:.06em;color:var(--ink)}
+.info .nm small{font-size:13px;font-weight:700;margin-left:6px;letter-spacing:.1em}
+.info .ph{font-family:Montserrat,sans-serif;font-size:21px;font-weight:500;letter-spacing:.08em;margin-top:4px;color:var(--ink)}
+.info .lic{font-size:10.5px;color:#334;margin-top:6px;line-height:1.5}
+
+/* ===== 快速聯絡 ===== */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.quick a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 4px 9px;text-align:center;text-decoration:none;color:var(--ink);font-size:11.5px}
+.quick a i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 5px;border-radius:50%;background:var(--blue-l);color:var(--blue-d);font-style:normal}
+
+/* ===== 分享 ===== */
+h2{font-size:21px;font-weight:900;margin:24px 4px 4px}
+h2 span{color:var(--blue)}
+.sub{font-size:12px;color:var(--mute);margin:0 4px 12px}
+.btn{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:9px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn .ic{width:36px;height:36px;border-radius:10px;background:var(--blue-l);color:var(--blue-d);display:grid;place-items:center;flex:0 0 auto}
+.btn .t{flex:1}.btn b{display:block;font-size:14.5px}.btn small{font-size:11.5px;color:var(--mute)}
+.btn .ar{color:#A9B3BF}
+.btn.pri{background:linear-gradient(120deg,var(--blue-d),var(--blue));border:none;color:#fff}
+.btn.pri .ic{background:rgba(255,255,255,.16);color:#fff}.btn.pri small,.btn.pri .ar{color:#D4E4F6}
+
+/* ===== 保險法第九條 ===== */
+.law{margin-top:26px;border-radius:20px;background:var(--blue);color:#fff;padding:22px 18px 20px;text-align:center}
+.law h3{font-size:18px;font-weight:900;letter-spacing:.12em}
+.law p{font-size:12.5px;line-height:1.75;margin-top:8px;opacity:.95}
+.law .slogan{margin-top:16px;font-size:18px;font-weight:900;letter-spacing:.12em;
+  background:linear-gradient(120deg,#fff,#d6dde5 50%,#fff);-webkit-background-clip:text;color:transparent}
+.tabs{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px;margin:16px auto 12px;max-width:240px}
+.tabs button{flex:1;border:none;background:transparent;color:#fff;font:inherit;font-size:13px;padding:7px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--blue-d);font-weight:700}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:9px;padding:8px 4px;font-size:13px;letter-spacing:.08em}
+.count{font-size:11px;opacity:.8;margin-top:10px}
+
+/* ===== 詳細資料 ===== */
+.detail{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 16px}
+.detail div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #EEF1F5;font-size:13px}
+.detail div:last-child{border:none}
+.detail span{color:var(--mute);flex:0 0 auto}
+.detail b{font-weight:500;text-align:right;word-break:break-all}
+
+/* ===== 卡片預覽 ===== */
+.scroller{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.mini{flex:0 0 74%;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.mini .cv{height:118px;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.mini .cv::after{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#f4f6f8,#b9c2cc);opacity:.55}
+.mini .cv small{font-size:10px;letter-spacing:.16em;opacity:.85;position:relative;z-index:1}
+.mini .cv b{font-size:18px;line-height:1.3;position:relative;z-index:1}
+.mini .bd{padding:12px 14px 14px;font-size:12px;color:var(--mute);line-height:1.6}
+.mini .cta{display:block;margin-top:10px;text-align:center;padding:9px;border-radius:10px;background:var(--blue-d);color:#fff;font-size:12.5px;font-weight:700}
+.one{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);max-width:330px}
+.one .cv{padding:18px;color:#fff}.one .cv small{display:block;font-size:10.5px;opacity:.85;line-height:1.5}
+.one .nmrow{display:flex;align-items:baseline;gap:8px;margin:8px 0 4px}.one .nmrow b{font-size:26px}.one .nmrow span{font-size:13px;opacity:.9}
+.one .bd{padding:16px;font-size:12px;color:var(--mute);line-height:1.7;background:#F4F6F8}.one .ph{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.one .cta{display:block;margin-top:12px;text-align:center;padding:9px;border-radius:10px;color:#fff;font-size:13px;font-weight:700}
+.one .two{display:flex;gap:8px;margin-top:8px}.one .two span{flex:1;text-align:center;padding:8px;border-radius:10px;background:#E3E7EC;color:var(--ink);font-size:12.5px;font-weight:700}
+.foot{margin-top:22px;text-align:center;font-size:11px;color:#94A0AE;line-height:1.7}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#1B2430;color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;max-width:88%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.ptabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin:16px 0 14px;position:sticky;top:8px;z-index:3;box-shadow:0 6px 16px -12px rgba(22,62,110,.5)}
+.ptabs button{flex:1;border:none;background:transparent;color:var(--mute);font:inherit;font-size:13.5px;padding:9px 4px;border-radius:999px;cursor:pointer}
+.ptabs button.on{background:linear-gradient(120deg,var(--blue-d),var(--blue));color:#fff;font-weight:700}
+.pane{display:none}.pane.on{display:block}
+.pane .law{margin-top:0}.pane .detail{margin-top:0}
+.share1{width:100%;border:1px dashed #9DB5D3;background:transparent;color:var(--blue-d);border-radius:14px;padding:12px;font:inherit;font-size:13.5px;margin:12px 0;cursor:pointer}
+.media{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;text-decoration:none;color:var(--ink)}
+.media .mi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;flex:0 0 auto}
+.mi.th{background:#111}.mi.ig{background:linear-gradient(135deg,#F9A13A,#E1306C 55%,#8A3AB9)}.mi.wp{background:linear-gradient(135deg,var(--blue-d),var(--blue));font-family:Georgia,serif}
+.media .t{flex:1}.media b{display:block;font-size:14.5px}.media small{font-size:11.5px;color:var(--mute)}.media .ar{color:#A9B3BF}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 2px}
+.cats a{background:var(--blue-l);color:var(--blue-d);text-decoration:none;border-radius:12px;padding:11px;text-align:center;font-size:13px;font-weight:700}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.row2 .btn{margin:0}
+.detail a{color:var(--blue-d);text-decoration:none}
+body{padding-bottom:92px}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;z-index:5}
+.dock a,.dock button{flex:1;max-width:140px;border:none;border-radius:14px;padding:12px 6px;font:inherit;font-weight:700;font-size:13.5px;text-align:center;text-decoration:none;cursor:pointer}
+.dock .call{background:var(--blue-l);color:var(--blue-d)}.dock .line{background:#1F9D55;color:#fff}.dock .share{background:linear-gradient(120deg,var(--blue-d),var(--blue));color:#fff}
+.sheet{position:fixed;inset:0;background:rgba(20,30,45,.35);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.sheet .panel{width:100%;max-width:440px;background:#fff;border-radius:22px 22px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
+.sheet .h{display:flex;justify-content:space-between;font-weight:700;margin:2px 4px 12px}.sheet .x{cursor:pointer;color:var(--mute)}
+.sheet button{display:block;width:100%;text-align:left;background:#F3F6FA;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:8px;font:inherit;cursor:pointer}
+.sheet button b{display:block;font-size:14.5px}.sheet button small{font-size:11.5px;color:var(--mute)}
+.sheet button[data-k=all]{background:linear-gradient(120deg,var(--blue-d),var(--blue));border:none;color:#fff}.sheet button[data-k=all] small{color:#D6E6F7}
+.toast{bottom:90px!important;z-index:30}
+
+:root{--blue:#1E9A4B;--blue-d:#13763A;--blue-l:#EAF6EE;--ink:#1E2A22;--mute:#5F6B63;--line:#E1E8E3}
+body{background:#F2F5F2}
+.hero{position:relative;border-radius:22px;overflow:hidden;background:#fff;min-height:0;box-shadow:0 18px 40px -24px rgba(19,118,58,.45)}
+.hero .band{background:linear-gradient(100deg,#F6E43C,#F2D927);padding:18px 22px 16px;display:flex;align-items:center;gap:14px}
+.hero .band .tree{width:54px;height:44px;border-radius:50% 50% 8px 8px;background:radial-gradient(circle at 50% 35%,#3FB15F,#16843D);position:relative}
+.hero .band .tree::after{content:"";position:absolute;left:50%;bottom:-8px;width:8px;height:14px;margin-left:-4px;background:#16843D;border-radius:2px}
+.hero .band small{display:block;font-size:12px;color:#3A3A2A;letter-spacing:.1em}
+.hero .band b{display:block;font-size:26px;font-weight:900;letter-spacing:.24em;color:#2B2B22}
+.hero .body{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;padding:18px 20px 20px}
+.hero .cred{font-size:11.5px;color:#9A7B2E;line-height:1.75;font-weight:700}
+.hero .who{margin-top:16px}.hero .who small{display:block;font-size:12px;color:var(--mute);letter-spacing:.14em}
+.hero .who b{display:block;font-size:30px;font-weight:900;letter-spacing:.22em;margin-top:2px}
+.hero .co b{display:block;font-size:14.5px;font-weight:700;letter-spacing:.02em}
+.hero .co .dept{font-size:12.5px;font-weight:700;margin-top:2px}
+.hero .co ul{list-style:none;margin-top:10px}.hero .co li{font-size:11.5px;display:flex;gap:6px;margin-top:4px;color:#2B332D}
+.hero .co li i{font-style:normal;color:var(--mute);flex:0 0 26px}
+.hero .co .ph{font-family:Montserrat,sans-serif;font-size:17px;font-weight:700;letter-spacing:.04em;margin-top:8px;color:var(--blue-d)}
+.mdrtg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mdrtg div{background:var(--blue-l);border-radius:12px;padding:12px}.mdrtg b{display:block;color:var(--blue-d);font-size:15px}.mdrtg small{font-size:12px;color:var(--mute);line-height:1.5}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.box h4{font-size:13px;color:var(--blue-d);margin:14px 0 8px;display:flex;align-items:center;gap:6px}.box h4:first-child{margin-top:0}
+.box h4::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--blue)}
+.dots{list-style:none}.dots li{font-size:13.5px;padding:5px 0 5px 14px;position:relative}.dots li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.dock .line{background:#C9A227!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>LINE 電子名片</span><b style="color:var(--blue-d)">CATHAY LIFE</b></div>
+  <section class="hero" id="cardshot">
+    <div class="band"><div><small>國泰金控</small><b>國泰人壽</b></div></div>
+    <div class="body">
+      <div>
+        <div class="cred">MDRT 百萬圓桌會員<br>人身／財產／外幣<br>投資型／證券共銷<br>保險業務員資格測驗合格</div>
+        <div class="who"><small>業務襄理</small><b>郭祈足</b></div>
+      </div>
+      <div class="co">
+        <b>國泰人壽保險股份有限公司</b>
+        <div class="dept">專招彰中通訊處</div>
+        <div class="ph">0919-009-448</div>
+        <ul><li><i>電話</i>04-7224556</li><li><i>傳真</i>04-7232420</li><li><i>信箱</i>jill511@cathaylife.com.tw</li><li><i>地址</i>500 彰化市中山路二段521號6樓</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="quick">
+    <a href="tel:0919009448"><i>☎</i>打電話</a>
+    <a href="mailto:jill511@cathaylife.com.tw"><i>✉</i>寄信</a>
+    <a href="https://www.instagram.com/kuochitsu/"><i>◎</i>Instagram</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=彰化縣彰化市中山路二段521號"><i>⌖</i>導航</a>
+  </div>
+
+  <div class="ptabs">
+    <button class="on" data-t="p1">關於我</button><button data-t="p2">社群</button><button data-t="p3">聯絡我</button>
+  </div>
+
+  <div class="pane on" id="p1">
+    <div class="box">
+      <h4>現任</h4>
+      <ul class="dots"><li>國泰人壽　業務襄理</li><li>專招彰中通訊處</li></ul>
+      <h4>榮譽</h4>
+      <div class="mdrtg" style="grid-template-columns:1fr"><div><b>MDRT 百萬圓桌會員</b><small>Million Dollar Round Table</small></div></div>
+      <h4>專業資格</h4>
+      <ul class="dots"><li>人身保險業務員</li><li>財產保險業務員</li><li>外幣收付非投資型保險業務員</li><li>投資型保險商品業務員</li><li>證券共同行銷</li></ul>
+    </div>
+    <button class="share1" data-k="about">↗ 單獨分享「關於我」</button>
+  </div>
+
+  <div class="pane" id="p2">
+    <a class="media" href="https://www.instagram.com/kuochitsu/"><span class="mi ig">◎</span><span class="t"><b>Instagram</b><small>@kuochitsu</small></span><span class="ar">›</span></a>
+    <button class="share1" data-k="media">↗ 單獨分享「社群」</button>
+  </div>
+
+  <div class="pane" id="p3">
+  <section class="detail">
+    <div><span>手機</span><b><a href="tel:0919009448">0919-009-448</a></b></div>
+    <div><span>電話</span><b>04-7224556</b></div>
+    <div><span>傳真</span><b>04-7232420</b></div>
+    <div><span>Email</span><b>jill511@cathaylife.com.tw</b></div>
+    <div><span>地址</span><b>500 彰化縣彰化市中山路二段 521 號 6 樓</b></div>
+  </section>
+  <div class="row2"><button class="btn" id="bVcf"><span class="ic">📇</span><span class="t"><b>存入通訊錄</b></span></button><button class="btn" id="bCopy"><span class="ic">🔗</span><span class="t"><b>複製名片連結</b></span></button></div>
+  <button class="btn" id="bSend"><span class="ic">💬</span><span class="t"><b>把整套名片傳到此聊天室</b><small>在 LINE 聊天室裡打開名片時可用</small></span><span class="ar">›</span></button>
+  <button class="share1" data-k="contact">↗ 單獨分享「聯絡資訊」</button>
+  </div>
+
+  <div class="foot">國泰人壽．專招彰中通訊處<br>郭祈足 業務襄理</div>
+</div>
+
+<div class="dock">
+  <a class="call" href="tel:0919009448">打電話</a>
+  <a class="line" href="https://www.instagram.com/kuochitsu/">Instagram</a>
+  <button class="share" id="bShare">分享名片</button>
+</div>
+<div class="sheet" id="sheet"><div class="panel">
+  <div class="h">要分享哪一份？<span class="x">✕</span></div>
+  <button data-k="all"><b>整套名片</b><small>名片＋關於我＋社群＋聯絡，對方可左右滑 4 頁</small></button>
+  <button data-k="card"><b>只分享名片</b><small>一張名片卡</small></button>
+  <button data-k="about"><b>關於我</b><small>MDRT・專業資格</small></button>
+  <button data-k="media"><b>社群</b><small>Instagram</small></button>
+  <button data-k="contact"><b>聯絡資訊</b><small>電話、地址＋導航</small></button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONFIG={LIFF_ID:"",CARD_URL:"https://sunghan69-sudo.github.io/card/kuo/",LINE_URL:"",MAP_URL:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("彰化縣彰化市中山路二段521號")};
+const TEL="tel:0919009448", D="#13763A", L="#1E9A4B", MU="#5F6B63", INK="#1E2A22", IG="https://www.instagram.com/kuochitsu/";
+const page=k=>CONFIG.CARD_URL+"?p="+k;
+const T=(text,o={})=>Object.assign({type:"text",text,wrap:true,color:INK,size:"sm"},o);
+const btn=(label,uri,primary)=>Object.assign({type:"button",style:primary?"primary":"secondary",height:"sm",action:{type:"uri",label,uri}},primary?{color:D}:{});
+const row=(k,v)=>({type:"box",layout:"baseline",spacing:"md",contents:[T(k,{color:MU,size:"xs",flex:2}),T(v,{size:"xs",flex:5})]});
+function shell(tag,title,body,footer){return {type:"bubble",size:"mega",
+  header:{type:"box",layout:"vertical",paddingAll:"18px",background:{type:"linearGradient",angle:"135deg",startColor:D,endColor:L},contents:[T(tag,{color:"#FFFFFFCC",size:"xxs"}),T(title,{weight:"bold",size:"lg",color:"#FFFFFF"})]},
+  body:{type:"box",layout:"vertical",spacing:"md",paddingAll:"18px",backgroundColor:"#F4F7F4",contents:body},
+  footer:{type:"box",layout:"vertical",spacing:"sm",paddingAll:"14px",backgroundColor:"#F4F7F4",contents:footer}}}
+const B={
+  card:{type:"bubble",size:"mega",
+    hero:{type:"image",url:CONFIG.CARD_URL+"card.jpg",size:"full",aspectRatio:"1116:894",aspectMode:"cover",action:{type:"uri",label:"看完整名片",uri:CONFIG.CARD_URL}},
+    footer:{type:"box",layout:"horizontal",spacing:"sm",paddingAll:"14px",backgroundColor:"#F4F7F4",contents:[btn("打電話",TEL,true),btn("看完整名片",CONFIG.CARD_URL)]}},
+  about:shell("01 關於我","郭祈足｜業務襄理",[T("國泰人壽・專招彰中通訊處",{size:"xs",color:MU}),T("MDRT 百萬圓桌會員",{weight:"bold",color:D}),T("人身／財產／外幣／投資型／證券共銷 保險業務員資格測驗合格",{size:"xs"})],[btn("看完整介紹",page("p1"),true)]),
+  media:shell("02 社群","郭祈足的 Instagram",[T("@kuochitsu",{size:"sm",color:MU})],[btn("Instagram",IG,true)]),
+  contact:shell("03 聯絡我","郭祈足｜國泰人壽",[row("手機","0919-009-448"),row("電話","04-7224556"),row("Email","jill511@cathaylife.com.tw"),row("地址","彰化市中山路二段521號6樓")],[btn("打電話",TEL,true),btn("導航",CONFIG.MAP_URL)])
+};
+const ALT={card:"郭祈足｜國泰人壽 電子名片",about:"關於郭祈足｜國泰人壽 業務襄理",media:"郭祈足的 Instagram",contact:"郭祈足｜聯絡資訊"};
+const NAME={all:"整套名片",card:"名片",about:"關於我",media:"社群",contact:"聯絡資訊"};
+function msgOf(k){if(k==="all")return [{type:"flex",altText:ALT.card+"（左右滑看更多）",contents:{type:"carousel",contents:[B.card,B.about,B.media,B.contact]}}];return [{type:"flex",altText:ALT[k],contents:B[k]}];}
+const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200);};
+let liffReady=false;
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function openOut(u){try{const w=window.open(u,"_blank");if(w)return}catch(e){}try{window.top.location.href=u}catch(e){location.href=u}}
+function showTab(id){if(!document.getElementById(id))return;document.querySelectorAll(".ptabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===id));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===id));}
+const liffInit=(async()=>{try{if(window.liff&&CONFIG.LIFF_ID){await liff.init({liffId:CONFIG.LIFF_ID});liffReady=true;}}catch(e){console.log(e);}
+  const q=new URLSearchParams(location.search);if(q.get("p"))showTab(q.get("p"));const k=q.get("share");if(k&&liffReady&&liff.isInClient())share(k==="1"?"card":k);})();
+async function share(k){await liffInit;
+  if(liffReady&&liff.isApiAvailable("shareTargetPicker")){try{const r=await liff.shareTargetPicker(msgOf(k));if(r)toast("已分享："+NAME[k]);}catch(e){toast("分享沒有完成，請再試一次");}return;}
+  if(liffReady&&!inFrame&&!liff.isInClient()&&!liff.isLoggedIn()){liff.login({redirectUri:location.origin+location.pathname+"?share="+k});return}
+  if(CONFIG.LIFF_ID){openOut(CONFIG.CARD_URL+"?share="+k);return}
+  openOut("https://line.me/R/share?text="+encodeURIComponent("推薦你郭祈足（國泰人壽）的電子名片 👉 "+CONFIG.CARD_URL+(k!=="all"&&k!=="card"?"?p="+({about:"p1",media:"p2",contact:"p3"})[k]:"")));}
+async function sendHere(k){await liffInit;
+  if(liffReady&&liff.isInClient()){try{await liff.sendMessages(msgOf(k));toast("已傳到聊天室");}catch(e){toast("請從聊天室裡打開這張名片再試");}}
+  else toast("這個功能要在 LINE 聊天室裡打開名片才能用");}
+const order=["p1","p2","p3"];
+document.querySelectorAll(".ptabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+let sx=null;document.addEventListener("touchstart",e=>{if(e.target.closest(".pane"))sx=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<60)return;const cur=order.indexOf(document.querySelector(".pane.on").id);const n=cur+(dx<0?1:-1);if(n>=0&&n<order.length)showTab(order[n]);});
+const sheet=document.getElementById("sheet");
+document.getElementById("bShare").onclick=()=>sheet.classList.add("on");
+sheet.onclick=e=>{const b=e.target.closest("[data-k]");if(b){sheet.classList.remove("on");share(b.dataset.k);}else if(e.target===sheet||e.target.closest(".x"))sheet.classList.remove("on");};
+document.querySelectorAll(".share1").forEach(b=>b.onclick=()=>share(b.dataset.k));
+document.getElementById("bSend").onclick=()=>sendHere("all");
+document.getElementById("bVcf").onclick=()=>{
+  const v=["BEGIN:VCARD","VERSION:3.0","N:郭;祈足;;;","FN:郭祈足","ORG:國泰人壽保險股份有限公司;專招彰中通訊處","TITLE:業務襄理",
+    "TEL;TYPE=CELL:0919-009-448","TEL;TYPE=WORK:04-7224556","TEL;TYPE=FAX:04-7232420","EMAIL:jill511@cathaylife.com.tw",
+    "ADR;TYPE=WORK:;;中山路二段521號6樓;彰化市;彰化縣;500;台灣","URL:"+CONFIG.CARD_URL,"END:VCARD"].join("\r\n");
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard"}));a.download="郭祈足-國泰人壽.vcf";a.click();toast("已下載聯絡人檔，點開即可存入");}
+  catch(e){toast("請在手機瀏覽器開啟後再存");}
+};
+document.getElementById("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.CARD_URL);toast("名片連結已複製");}catch(e){toast(CONFIG.CARD_URL);}};
+</script>
+</body>
+</html>

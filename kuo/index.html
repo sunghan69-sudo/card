@@ -225,7 +225,7 @@ body{background:#F2F5F2}
 <div class="toast" id="toast"></div>
 
 <script>
-const CONFIG={LIFF_ID:"",CARD_URL:"https://sunghan69-sudo.github.io/card/kuo/",LINE_URL:"",MAP_URL:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("彰化縣彰化市中山路二段521號")};
+const CONFIG={LIFF_ID:"2012877625-HEbpVIuh",CARD_URL:"https://liff.line.me/2012877625-HEbpVIuh",LINE_URL:"",MAP_URL:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("彰化縣彰化市中山路二段521號")};
 const TEL="tel:0919009448", D="#13763A", L="#1E9A4B", MU="#5F6B63", INK="#1E2A22", IG="https://www.instagram.com/kuochitsu/";
 const page=k=>CONFIG.CARD_URL+"?p="+k;
 const T=(text,o={})=>Object.assign({type:"text",text,wrap:true,color:INK,size:"sm"},o);
@@ -237,7 +237,7 @@ function shell(tag,title,body,footer){return {type:"bubble",size:"mega",
   footer:{type:"box",layout:"vertical",spacing:"sm",paddingAll:"14px",backgroundColor:"#F4F7F4",contents:footer}}}
 const B={
   card:{type:"bubble",size:"mega",
-    hero:{type:"image",url:CONFIG.CARD_URL+"card.jpg",size:"full",aspectRatio:"1116:903",aspectMode:"cover",action:{type:"uri",label:"看完整名片",uri:CONFIG.CARD_URL}},
+    hero:{type:"image",url:"https://sunghan69-sudo.github.io/card/kuo/card.jpg",size:"full",aspectRatio:"1116:903",aspectMode:"cover",action:{type:"uri",label:"看完整名片",uri:CONFIG.CARD_URL}},
     footer:{type:"box",layout:"horizontal",spacing:"sm",paddingAll:"14px",backgroundColor:"#F4F7F4",contents:[btn("打電話",TEL,true),btn("看完整名片",CONFIG.CARD_URL)]}},
   about:shell("01 關於我","郭祈足｜業務襄理",[T("國泰人壽・專招彰中通訊處",{size:"xs",color:MU}),T("MDRT 百萬圓桌會員",{weight:"bold",color:D}),T("人身／財產／外幣／投資型／證券共銷 保險業務員資格測驗合格",{size:"xs"})],[btn("看完整介紹",page("p1"),true)]),
   media:shell("02 社群","郭祈足的 Instagram",[T("@kuochitsu",{size:"sm",color:MU})],[btn("Instagram",IG,true)]),

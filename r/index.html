@@ -48,6 +48,10 @@ section{padding:0 16px;margin-top:22px}section>h3{font-size:17px;margin:0 0 4px 
 .none .v{color:var(--none);font-size:15px;font-family:"Noto Sans TC",sans-serif;font-weight:700;padding-top:3px}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
 .look .tag{background:#FBF1DC;color:#93650B}.none .tag{background:#EEF1F4;color:#6B7785}
+.vd{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding:13px 16px;border-top:1px solid var(--line)}.vd:first-child{border-top:0}
+.vd .t{font-weight:700}.vd .t small{display:block;font-weight:400;font-size:12.5px;color:var(--sub)}
+.chip{font-size:14px;font-weight:700;border-radius:999px;padding:4px 14px;white-space:nowrap}
+.chip.ok{background:#E3F2EA;color:#22704F}.chip.up{background:#FBF1DC;color:#8A5E08}.chip.bad{background:#FBE4E1;color:#B3261E}
 .legend{display:flex;gap:16px;margin:10px 4px 0;font-size:12px;color:var(--sub)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .terrain{padding:18px 14px 12px}.terrain svg{width:100%;height:auto;display:block}
 .pols .cat{border-top:1px solid var(--line);padding:12px 16px 14px}.pols .cat:first-child{border-top:0}
@@ -113,20 +117,19 @@ function render(s){SNAP=s;const a=s.agent||{};document.title=(s.label||"保障�
   if(a.color)document.documentElement.style.setProperty("--navy",a.color);
   $("#aTel").href="tel:"+(a.phone||"");$("#aLine").href=a.line||"#";$("#aLine").textContent="LINE 聯絡"+(a.name||"我");$("#act").hidden=false;$("#page").hidden=false;draw()}
 function draw(){const s=SNAP,a=s.agent||{},m=s.members[CUR];const exp=new Date(s.expires),cr=new Date(s.created);const d8=d=>d.getFullYear()+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0");
-  const ciRow=m.rows.find(r=>r.cat==="重大傷病");
   let h=`<header class="agent"><div class="av" aria-hidden="true">${esc((a.name||"保").slice(0,1))}</div><div class="who"><b>${esc(a.name||"")}${a.badge?`<span class="bdg">${esc(a.badge)}</span>`:""}</b><span>${esc(a.org||"")}　${esc(a.title||"")}</span></div><div class="call">${a.line?`<a class="ln" href="${esc(a.line)}" target="_blank" rel="noopener" aria-label="用 LINE 聯絡">💬</a>`:""}${a.phone?`<a class="ph" href="tel:${esc(a.phone)}" aria-label="打電話">📞</a>`:""}</div></header>
   <div class="hero">${s.members.length>1?`<div class="mtabs" role="tablist">${s.members.map((x,i)=>`<button role="tab" aria-selected="${i===CUR}" data-i="${i}">${esc(x.name)}</button>`).join("")}</div>`:""}
     <h2>${esc(m.name)}的保障健檢<small>${m.age!==""?esc(m.age)+" 歲":""}${m.gender?"・"+esc(m.gender):""}</small></h2>
-    <div class="facts"><div><b class="num">${m.nMain}</b>張保單（${m.nItem} 項）</div><div><b class="num">${wan(m.premNow)}</b>今年保費</div>${ciRow&&ciRow.head?`<div><b class="num">${esc(ciRow.head)}</b>重大傷病</div>`:""}</div>
+    <div class="facts"><div><b class="num">${m.nMain}</b>張保單（${m.nItem} 項）</div><div><b class="num">${wan(m.premNow)}</b>今年保費</div></div>
     <div class="snap">${d8(cr)} 整理的資料快照・${d8(exp)} 後自動失效</div></div>
-  <section><h3>保障一覽</h3><p class="lead">把所有保單的給付加總，換成生病、受傷時能領的金額。</p><div class="sheet">${m.rows.map(r=>`<div class="cov ${r.st}"><span class="dot"></span><div><div class="t">${esc(r.cat)}${r.st==="look"?'<span class="tag">可再檢視</span>':r.st==="none"?'<span class="tag">尚無保障</span>':""}</div><div class="d">${r.note?esc(r.note):r.st==="none"?"目前沒有這類給付":esc([r.headL].concat(r.detail||[]).filter(Boolean).join("；"))}</div></div><div class="v ${r.st==="ok"?"num":""} ${r.st==="ok"&&String(r.head).length>7?"long":""}">${r.st==="ok"?esc(String(r.head).replace(/\s*[~～]\s*/,"～")):r.st==="look"?"—":"尚無"}</div></div>`).join("")}</div>
-    <div class="legend"><span><i style="background:var(--ok)"></i>已有保障</span><span><i style="background:var(--look)"></i>可再檢視</span><span><i style="background:var(--none)"></i>尚無保障</span></div></section>`;
-  if(m.prem&&m.prem.length>1)h+=`<section><h3>未來每年要繳多少</h3><p class="lead">醫療附約一年一約，保費會隨年齡調整；有繳費年期的保單繳完就停。</p><div class="sheet"><div class="terrain">${chart(m.prem)}</div></div></section>`;
+  ${m.verdict?`<section><h3>保障結論</h3><p class="lead">依您目前的保單，各類保障的整體評估；詳細內容請看下方保單明細。</p><div class="sheet">${m.verdict.map(v=>`<div class="vd"><div class="t">${esc(v.cat)}<small>${v.n?`相關保單 ${v.n} 張`:"目前沒有相關保單"}</small></div><span class="chip ${esc(v.v)}">${({ok:"尚可",up:"可再提高",bad:"嚴重不足"})[v.v]||""}</span></div>`).join("")}</div></section>`:""}`;
   const tot=m.pols.reduce((a,c)=>a+c.list.reduce((b,g)=>b+g.main.prem+g.riders.reduce((x,r)=>x+r.prem,0),0),0);
   const nM=m.pols.reduce((a,c)=>a+c.list.length,0),nR=m.pols.reduce((a,c)=>a+c.list.reduce((b,g)=>b+g.riders.length,0),0);
   const sd=x=>x?x.replace(/-/g,"/"):"";
   h+=`<section><h3>保單明細</h3><p class="lead">依保障類型排列，每張主約下面列出附加的附約；金額為一年的保費。</p><div class="sheet pols">${m.pols.map((c,i)=>(!c.list.length&&i>=6)?"":`<div class="cat"><div class="ch"><span class="no">${i+1}</span>${esc(c.cat)}</div>${c.list.length?c.list.map(g=>`<div class="mn"><div class="r"><b>${esc(g.main.n)}</b><span class="num">${fmt(g.main.prem)}</span></div><div class="m">${esc([g.main.co,g.main.amt,g.main.start?sd(g.main.start)+" 投保":"",g.main.py>1?"繳 "+g.main.py+" 年":""].filter(Boolean).join("・"))}</div>${g.riders.map(r=>`<div class="rd"><div class="r"><span>${esc(r.n)}<i>${esc(r.tag)}</i></span><span class="num">${fmt(r.prem)}</span></div><div class="m">${esc(r.amt)}</div></div>`).join("")}</div>`).join(""):`<div class="empty">目前沒有這類主約</div>`}</div>`).join("")}<div class="tot"><span>合計一年保費（${nM} 張主約、${nR} 張附約）</span><b class="num">${fmt(tot)}</b></div></div></section>
-  <div class="foot">本頁依 ${d8(cr)} 的保單資料整理，僅供參考；實際給付以保險公司條款及核保、理賠結果為準。身分證字號與保單號碼不顯示。未來保費依現行費率推估，續保保費以保險公司當時費率為準。請勿轉傳。</div>`;
+`;
+  if(m.prem&&m.prem.length>1)h+=`<section><h3>未來每年要繳多少</h3><p class="lead">醫療附約一年一約，保費會隨年齡調整；有繳費年期的保單繳完就停。</p><div class="sheet"><div class="terrain">${chart(m.prem)}</div></div></section>`;
+  h+=`  <div class="foot">本頁依 ${d8(cr)} 的保單資料整理，僅供參考；實際給付以保險公司條款及核保、理賠結果為準。身分證字號與保單號碼不顯示。未來保費依現行費率推估，續保保費以保險公司當時費率為準。請勿轉傳。</div>`;
   $("#page").innerHTML=h;document.querySelectorAll(".mtabs button").forEach(b=>b.onclick=()=>{CUR=+b.dataset.i;draw();scrollTo(0,0)})}
 function chart(P){const W=360,H=200,L=34,R=8,T=16,B=26;const max=Math.max(...P.map(x=>x[1]))*1.12||1;const n=P.length;
   const xs=i=>L+(W-L-R)*i/(n-1),ys=v=>T+(H-T-B)*(1-v/max);let d=`M${xs(0)},${ys(0)}V${ys(P[0][1])}`;P.forEach((p,i)=>{if(i)d+=`H${xs(i)}V${ys(p[1])}`});

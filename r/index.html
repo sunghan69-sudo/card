@@ -60,6 +60,9 @@ section{padding:0 16px;margin-top:22px}section>h3{font-size:17px;margin:0 0 4px 
 .fl{padding:4px 16px 12px}.fl .f{display:grid;grid-template-columns:12px 1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}.fl .f:first-child{border-top:0}
 .fl .sw{width:12px;height:12px;border-radius:3px}.fl .pc{font-weight:600;color:var(--ink)}.fl .rt{font-size:12.5px;font-weight:700;min-width:62px;text-align:right}
 .rt.up{color:#C0392B}.rt.dn{color:#2E8B57}
+.dv{padding:4px 16px 12px}.dv .pm{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 4px;border-top:1px solid var(--line);font-weight:700}.dv .pm:first-child{border-top:0}
+.dv .pm b{font-size:17px}.dv .it{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:5px 0 5px 10px;border-left:2px solid var(--silver);margin:4px 0;font-size:13.5px}
+.dv .it small{grid-column:1/-1;color:var(--sub);font-size:12px}.dv .it .num{font-weight:600}
 .legend{display:flex;gap:16px;margin:10px 4px 0;font-size:12px;color:var(--sub)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .terrain{padding:18px 14px 12px}.terrain svg{width:100%;height:auto;display:block}
 .pols .cat{border-top:1px solid var(--line);padding:12px 16px 14px}.pols .cat:first-child{border-top:0}
@@ -142,6 +145,7 @@ function drawInv(){const s=SNAP,a=s.agent||{},v=s.inv;const exp=new Date(s.expir
       <div class="tile"><span>③ 累計已領配息</span><b class="num">${nf(g.dist,u)}</b><span>${unit}</span></div>
       <div class="tile"><span>④ 投報率（含已領配息）</span><b class="num ${g.roi>0?"up":g.roi<0?"dn":""}">${pf(g.roi)}</b><span>（現值＋已領配息－總投入）÷ 總投入</span></div></div>`;
     if(g.funds&&g.funds.length)h+=`<div class="ccyh">⑤ 標的現況<small>依目前現值的配置比例</small></div><div class="donut">${donut(g.funds)}</div><div class="fl">${g.funds.map((f,i)=>`<div class="f"><span class="sw" style="background:${PAL[i%PAL.length]}"></span><span>${esc(f.name)}</span><span class="pc">${(f.pct*100).toFixed(1)}%</span><span class="rt ${f.ret>0?"up":f.ret<0?"dn":""}">${pf(f.ret)}</span></div>`).join("")}</div><div class="foot" style="padding:0 16px 12px">右側百分比為各標的帳面報酬率（不含已領配息），紅色為正、綠色為負。</div>`;
+    if(g.recent&&g.recent.length){const mm=m=>{const p=String(m).split("/");return p.length>1?"民國 "+p[0]+" 年 "+(+p[1])+" 月":m};h+=`<div class="ccyh">⑥ 近三期配息<small>已入帳的配息，含現金給付與再投入</small></div><div class="dv">${g.recent.map(r=>`<div class="pm"><span>${esc(mm(r.m))}</span><b class="num">${nf(r.total,u)} ${unit}</b></div>${r.items.map(d=>`<div class="it"><span>${esc(d.name)}</span><span class="num">${nf(d.amt,u)}</span><small>配息基準日 ${esc(d.date)}${d.cash>0&&d.rein>0?"・現金 "+nf(d.cash,u)+"、再投入 "+nf(d.rein,u):d.rein>0?"・再投入":d.cash>0?"・現金給付":""}</small></div>`).join("")}`).join("")}</div>`}
     h+=`</div></section>`});
   h+=`<div class="foot">本頁依保險公司提供的 ${esc(v.date||"")} 資料整理，僅供參考，實際金額以保險公司對帳單為準。投資有風險，基金淨值與配息可能變動，過去績效不代表未來表現。請勿轉傳。</div>`;
   $("#page").innerHTML=h}

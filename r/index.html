@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>保障健檢｜永旭保經</title>
+<title>專屬報告｜永旭保經</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -52,6 +52,14 @@ section{padding:0 16px;margin-top:22px}section>h3{font-size:17px;margin:0 0 4px 
 .vd .t{font-weight:700}.vd .t small{display:block;font-weight:400;font-size:12.5px;color:var(--sub)}
 .chip{font-size:14px;font-weight:700;border-radius:999px;padding:4px 14px;white-space:nowrap}
 .chip.ok{background:#E3F2EA;color:#22704F}.chip.up{background:#FBF1DC;color:#8A5E08}.chip.bad{background:#FBE4E1;color:#B3261E}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.tile{background:#fff;padding:14px 16px}.tile span{display:block;font-size:12.5px;color:var(--sub)}.tile b{font-size:24px;font-weight:600;line-height:1.25}
+.tile b.up{color:#C0392B}.tile b.dn{color:#2E8B57}
+.ccyh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700}.ccyh small{font-weight:400;color:var(--sub);font-size:12.5px}
+.donut{display:flex;justify-content:center;padding:16px 0 4px}
+.fl{padding:4px 16px 12px}.fl .f{display:grid;grid-template-columns:12px 1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}.fl .f:first-child{border-top:0}
+.fl .sw{width:12px;height:12px;border-radius:3px}.fl .pc{font-weight:600;color:var(--ink)}.fl .rt{font-size:12.5px;font-weight:700;min-width:62px;text-align:right}
+.rt.up{color:#C0392B}.rt.dn{color:#2E8B57}
 .legend{display:flex;gap:16px;margin:10px 4px 0;font-size:12px;color:var(--sub)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .terrain{padding:18px 14px 12px}.terrain svg{width:100%;height:auto;display:block}
 .pols .cat{border-top:1px solid var(--line);padding:12px 16px 14px}.pols .cat:first-child{border-top:0}
@@ -74,7 +82,7 @@ section{padding:0 16px;margin-top:22px}section>h3{font-size:17px;margin:0 0 4px 
 <body>
 <div class="gate" id="gate" role="dialog" aria-labelledby="gt">
   <div class="mark" id="gMark">保</div>
-  <h1 id="gt">保障健檢</h1>
+  <h1 id="gt">您的專屬報告</h1>
   <p>請輸入另外傳給您的 6 位數查看碼</p>
   <form class="pin" id="pin" autocomplete="off" onsubmit="return false">
     <input inputmode="numeric" maxlength="1" aria-label="第 1 碼"><input inputmode="numeric" maxlength="1" aria-label="第 2 碼"><input inputmode="numeric" maxlength="1" aria-label="第 3 碼"><input inputmode="numeric" maxlength="1" aria-label="第 4 碼"><input inputmode="numeric" maxlength="1" aria-label="第 5 碼"><input inputmode="numeric" maxlength="1" aria-label="第 6 碼">
@@ -113,9 +121,29 @@ async function check(){const v=ins.map(x=>x.value).join("");if(v.length<6||busy|
   finally{busy=false;$("#busy").textContent=""}}
 
 let SNAP=null,CUR=0;
-function render(s){SNAP=s;const a=s.agent||{};document.title=(s.label||"保障健檢")+"｜"+(a.name||"保障健檢");
+function render(s){SNAP=s;const a=s.agent||{};document.title=(s.label||"專屬報告")+"｜"+(a.name||"");
   if(a.color)document.documentElement.style.setProperty("--navy",a.color);
-  $("#aTel").href="tel:"+(a.phone||"");$("#aLine").href=a.line||"#";$("#aLine").textContent="LINE 聯絡"+(a.name||"我");$("#act").hidden=false;$("#page").hidden=false;draw()}
+  $("#aTel").href="tel:"+(a.phone||"");$("#aLine").href=a.line||"#";$("#aLine").textContent="LINE 聯絡"+(a.name||"我");$("#act").hidden=false;$("#page").hidden=false;if(s.kind==="inv")drawInv();else draw()}
+const PAL=["#16324F","#3E78B2","#6FA8DC","#2F8A64","#C98A12","#8E5EA2","#D06C5B","#7F8C99","#4BA3A0","#B5873A"];
+function nf(v,usd){return (+v||0).toLocaleString("en-US",{minimumFractionDigits:usd?2:0,maximumFractionDigits:usd?2:0})}
+function pf(v){if(v==null||isNaN(v))return "—";const x=v*100;return (x>0?"+":"")+x.toFixed(2)+"%"}
+function donut(fs){const R=70,r=44,C=90;let a=-Math.PI/2,out="";fs.forEach((f,i)=>{const ang=f.pct*2*Math.PI;if(ang<=0)return;const a2=a+ang;const large=ang>Math.PI?1:0;
+  const p=(rad,t)=>[C+rad*Math.cos(t),C+rad*Math.sin(t)];const [x1,y1]=p(R,a),[x2,y2]=p(R,a2),[x3,y3]=p(r,a2),[x4,y4]=p(r,a);
+  out+=fs.length===1?`<circle cx="${C}" cy="${C}" r="${(R+r)/2}" fill="none" stroke="${PAL[i%PAL.length]}" stroke-width="${R-r}"/>`:`<path d="M${x1},${y1}A${R},${R} 0 ${large} 1 ${x2},${y2}L${x3},${y3}A${r},${r} 0 ${large} 0 ${x4},${y4}Z" fill="${PAL[i%PAL.length]}"/>`;a=a2});
+  return `<svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="標的配置比例">${out}<text x="90" y="86" text-anchor="middle" font-size="12" fill="#5E6B78">${fs.length} 檔標的</text><text x="90" y="104" text-anchor="middle" font-size="12" fill="#5E6B78">配置比例</text></svg>`}
+function drawInv(){const s=SNAP,a=s.agent||{},v=s.inv;const exp=new Date(s.expires);const d8=d=>d.getFullYear()+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0");
+  let h=`<header class="agent"><div class="av" aria-hidden="true">${esc((a.name||"保").slice(0,1))}</div><div class="who"><b>${esc(a.name||"")}${a.badge?`<span class="bdg">${esc(a.badge)}</span>`:""}</b><span>${esc(a.org||"")}　${esc(a.title||"")}</span></div><div class="call">${a.line?`<a class="ln" href="${esc(a.line)}" target="_blank" rel="noopener" aria-label="用 LINE 聯絡">💬</a>`:""}${a.phone?`<a class="ph" href="tel:${esc(a.phone)}" aria-label="打電話">📞</a>`:""}</div></header>
+  <div class="hero"><h2>${esc(v.name)}的投資帳戶報告<small>${esc(v.company||"")}${v.date?"・資料日期 民國 "+esc(v.date):""}</small></h2><div class="snap">${d8(exp)} 後自動失效</div></div>`;
+  v.groups.forEach(g=>{const u=g.usd;const unit=u?"美元":"元";
+    h+=`<section><h3>${esc(g.ccy)}帳戶</h3><div class="sheet"><div class="tiles">
+      <div class="tile"><span>① 總投入</span><b class="num">${nf(g.inv,u)}</b><span>${unit}</span></div>
+      <div class="tile"><span>② 目前現值</span><b class="num">${nf(g.val,u)}</b><span>${unit}</span></div>
+      <div class="tile"><span>③ 累計已領配息</span><b class="num">${nf(g.dist,u)}</b><span>${unit}</span></div>
+      <div class="tile"><span>④ 投報率（含已領配息）</span><b class="num ${g.roi>0?"up":g.roi<0?"dn":""}">${pf(g.roi)}</b><span>（現值＋已領配息－總投入）÷ 總投入</span></div></div>`;
+    if(g.funds&&g.funds.length)h+=`<div class="ccyh">⑤ 標的現況<small>依目前現值的配置比例</small></div><div class="donut">${donut(g.funds)}</div><div class="fl">${g.funds.map((f,i)=>`<div class="f"><span class="sw" style="background:${PAL[i%PAL.length]}"></span><span>${esc(f.name)}</span><span class="pc">${(f.pct*100).toFixed(1)}%</span><span class="rt ${f.ret>0?"up":f.ret<0?"dn":""}">${pf(f.ret)}</span></div>`).join("")}</div><div class="foot" style="padding:0 16px 12px">右側百分比為各標的帳面報酬率（不含已領配息），紅色為正、綠色為負。</div>`;
+    h+=`</div></section>`});
+  h+=`<div class="foot">本頁依保險公司提供的 ${esc(v.date||"")} 資料整理，僅供參考，實際金額以保險公司對帳單為準。投資有風險，基金淨值與配息可能變動，過去績效不代表未來表現。請勿轉傳。</div>`;
+  $("#page").innerHTML=h}
 function draw(){const s=SNAP,a=s.agent||{},m=s.members[CUR];const exp=new Date(s.expires),cr=new Date(s.created);const d8=d=>d.getFullYear()+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0");
   let h=`<header class="agent"><div class="av" aria-hidden="true">${esc((a.name||"保").slice(0,1))}</div><div class="who"><b>${esc(a.name||"")}${a.badge?`<span class="bdg">${esc(a.badge)}</span>`:""}</b><span>${esc(a.org||"")}　${esc(a.title||"")}</span></div><div class="call">${a.line?`<a class="ln" href="${esc(a.line)}" target="_blank" rel="noopener" aria-label="用 LINE 聯絡">💬</a>`:""}${a.phone?`<a class="ph" href="tel:${esc(a.phone)}" aria-label="打電話">📞</a>`:""}</div></header>
   <div class="hero">${s.members.length>1?`<div class="mtabs" role="tablist">${s.members.map((x,i)=>`<button role="tab" aria-selected="${i===CUR}" data-i="${i}">${esc(x.name)}</button>`).join("")}</div>`:""}

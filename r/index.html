@@ -120,8 +120,9 @@ async function check(){const v=ins.map(x=>x.value).join("");if(v.length<6||busy|
   catch(e){tries++;$("#err").textContent=tries>=5?"查看碼錯誤多次，請向保險顧問確認查看碼":"查看碼不正確，請確認後重新輸入";ins.forEach(x=>x.value="");ins[0].focus()}
   finally{busy=false;$("#busy").textContent=""}}
 
+const safeUrl=u=>/^(https:\/\/|line:\/\/)/.test(String(u||""))?String(u):"";const safeTel=t=>String(t||"").replace(/[^\d+]/g,"");
 let SNAP=null,CUR=0;
-function render(s){SNAP=s;const a=s.agent||{};document.title=(s.label||"專屬報告")+"｜"+(a.name||"");
+function render(s){SNAP=s;const a=s.agent=s.agent||{};a.line=safeUrl(a.line);a.phone=safeTel(a.phone);document.title=(s.label||"專屬報告")+"｜"+(a.name||"");
   if(a.color)document.documentElement.style.setProperty("--navy",a.color);
   $("#aTel").href="tel:"+(a.phone||"");$("#aLine").href=a.line||"#";$("#aLine").textContent="LINE 聯絡"+(a.name||"我");$("#act").hidden=false;$("#page").hidden=false;if(s.kind==="inv")drawInv();else draw()}
 const PAL=["#16324F","#3E78B2","#6FA8DC","#2F8A64","#C98A12","#8E5EA2","#D06C5B","#7F8C99","#4BA3A0","#B5873A"];
@@ -129,7 +130,7 @@ function nf(v,usd){return (+v||0).toLocaleString("en-US",{minimumFractionDigits:
 function pf(v){if(v==null||isNaN(v))return "—";const x=v*100;return (x>0?"+":"")+x.toFixed(2)+"%"}
 function donut(fs){const R=70,r=44,C=90;let a=-Math.PI/2,out="";fs.forEach((f,i)=>{const ang=f.pct*2*Math.PI;if(ang<=0)return;const a2=a+ang;const large=ang>Math.PI?1:0;
   const p=(rad,t)=>[C+rad*Math.cos(t),C+rad*Math.sin(t)];const [x1,y1]=p(R,a),[x2,y2]=p(R,a2),[x3,y3]=p(r,a2),[x4,y4]=p(r,a);
-  out+=fs.length===1?`<circle cx="${C}" cy="${C}" r="${(R+r)/2}" fill="none" stroke="${PAL[i%PAL.length]}" stroke-width="${R-r}"/>`:`<path d="M${x1},${y1}A${R},${R} 0 ${large} 1 ${x2},${y2}L${x3},${y3}A${r},${r} 0 ${large} 0 ${x4},${y4}Z" fill="${PAL[i%PAL.length]}"/>`;a=a2});
+  out+=(fs.length===1||f.pct>=0.9999)?`<circle cx="${C}" cy="${C}" r="${(R+r)/2}" fill="none" stroke="${PAL[i%PAL.length]}" stroke-width="${R-r}"/>`:`<path d="M${x1},${y1}A${R},${R} 0 ${large} 1 ${x2},${y2}L${x3},${y3}A${r},${r} 0 ${large} 0 ${x4},${y4}Z" fill="${PAL[i%PAL.length]}"/>`;a=a2});
   return `<svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="標的配置比例">${out}<text x="90" y="86" text-anchor="middle" font-size="12" fill="#5E6B78">${fs.length} 檔標的</text><text x="90" y="104" text-anchor="middle" font-size="12" fill="#5E6B78">配置比例</text></svg>`}
 function drawInv(){const s=SNAP,a=s.agent||{},v=s.inv;const exp=new Date(s.expires);const d8=d=>d.getFullYear()+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0");
   let h=`<header class="agent"><div class="av" aria-hidden="true">${esc((a.name||"保").slice(0,1))}</div><div class="who"><b>${esc(a.name||"")}${a.badge?`<span class="bdg">${esc(a.badge)}</span>`:""}</b><span>${esc(a.org||"")}　${esc(a.title||"")}</span></div><div class="call">${a.line?`<a class="ln" href="${esc(a.line)}" target="_blank" rel="noopener" aria-label="用 LINE 聯絡">💬</a>`:""}${a.phone?`<a class="ph" href="tel:${esc(a.phone)}" aria-label="打電話">📞</a>`:""}</div></header>

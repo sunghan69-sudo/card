@@ -84,6 +84,7 @@ section{padding:0 16px;margin-top:22px}section>h3{font-size:17px;margin:0 0 4px 
 const PROJECT="stark-crm-112f6",KEY="AIzaSyDnsJ7fvFw4FAu73xUI6ez-rDv7jJV1hhY";
 const DOC="projects/"+PROJECT+"/databases/(default)/documents/shares/";
 const id=new URLSearchParams(location.search).get("id")||"";
+const HK=(new URLSearchParams(location.hash.slice(1)).get("k"))||"";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Math.round(n||0).toLocaleString("zh-TW");
@@ -91,10 +92,10 @@ const wan=n=>n>=10000?(Math.round(n/1000)/10).toString().replace(/\.0$/,"")+"萬
 const ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 function dead(msg){document.body.innerHTML=`<div class="dead"><h1>這個連結已經無法開啟</h1><p>${esc(msg)}</p><p>如需重新查看，請聯絡您的保險顧問。</p></div>`}
 let DOCV=null;
-async function load(){if(!/^[A-Za-z0-9]{12,40}$/.test(id))return dead("連結不完整。");
+async function load(){if(!/^[A-Za-z0-9]{12,40}$/.test(id)||!/^[A-Za-z0-9_-]{16,40}$/.test(HK))return dead("連結不完整，請從 LINE 卡片重新開啟。");
   try{const r=await fetch("https://firestore.googleapis.com/v1/"+DOC+id+"?key="+KEY);if(r.status===404||r.status===403)return dead("可能已經過期或被撤銷。");if(!r.ok)return dead("暫時讀不到資料，請稍後再試。");
     const j=await r.json();const f=j.fields||{};DOCV={ct:f.ct.stringValue,iv:f.iv.stringValue,salt:f.salt.stringValue,iter:+f.iter.integerValue};ins[0].focus()}catch(e){dead("網路連線有問題，請稍後再試。")}}
-async function decrypt(code){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+async function decrypt(code){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(code+":"+HK),"PBKDF2",false,["deriveKey"]);
   const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:ub(DOCV.salt),iterations:DOCV.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(DOCV.iv)},key,ub(DOCV.ct));return JSON.parse(new TextDecoder().decode(pt))}
 function markView(){fetch("https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents:commit?key="+KEY,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({writes:[{transform:{document:DOC+id,fieldTransforms:[{fieldPath:"viewCount",increment:{integerValue:"1"}},{fieldPath:"lastView",setToServerValue:"REQUEST_TIME"}]}}]})}).catch(()=>{})}

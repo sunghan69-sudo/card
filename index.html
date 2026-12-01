@@ -273,14 +273,14 @@ function showTab(id){if(!document.getElementById(id))return;document.querySelect
 const liffInit=(async()=>{try{if(window.liff&&CONFIG.LIFF_ID){await liff.init({liffId:CONFIG.LIFF_ID});liffReady=true;}}catch(e){console.log(e);}
   const q=new URLSearchParams(location.search); if(q.get("p"))showTab(q.get("p"));
   const k=q.get("share"); if(k&&liffReady&&liff.isInClient())share(k==="1"?"card":k);
-  const rp=q.get("rpt"); if(rp)shareRpt(rp,q.get("n")||"");})();
+  const rp=q.get("rpt"); if(rp)shareRpt(rp,q.get("k")||"");})();
 /* ===== 保障健檢分享（由 STARK CRM 開啟：?rpt=分享代碼&n=客戶稱呼）===== */
-function rptMsg(id,name){const url="https://sunghan69-sudo.github.io/card/r/?id="+encodeURIComponent(id);const who=(name||"您")+" 的保障健檢";
-  return [{type:"flex",altText:who+"（請用查看碼開啟）",contents:shell("保障健檢",who,[T("我幫您整理好目前的保障與未來每年保費，點下方按鈕、輸入我另外傳給您的 6 位數查看碼就能查看。",{size:"sm"}),T("連結有期限，請勿轉傳。",{size:"xs",color:MU})],[btn("查看保障健檢",url,true),btn("LINE 聯絡我",CONFIG.LINE_URL)])}]}
-async function shareRpt(id,name){await liffInit;
-  if(!/^[A-Za-z0-9]{12,40}$/.test(id)){toast("分享代碼不正確");return}
+function rptMsg(id,hk){const url="https://sunghan69-sudo.github.io/card/r/?id="+encodeURIComponent(id)+"#k="+encodeURIComponent(hk);
+  return [{type:"flex",altText:"保障健檢（請用查看碼開啟）",contents:shell("保障健檢","您的保障健檢",[T("我幫您整理好目前的保障與未來每年保費，點下方按鈕、輸入我另外傳給您的 6 位數查看碼就能查看。",{size:"sm"}),T("連結有期限，請勿轉傳。",{size:"xs",color:MU})],[btn("查看保障健檢",url,true),btn("LINE 聯絡我",CONFIG.LINE_URL)])}]}
+async function shareRpt(id,hk){await liffInit;
+  if(!/^[A-Za-z0-9]{12,40}$/.test(id)||!/^[A-Za-z0-9_-]{16,40}$/.test(hk)){toast("分享連結不完整，請回 CRM 重新按傳送");return}
   if(liffReady&&!liff.isInClient()&&!liff.isLoggedIn()){liff.login({redirectUri:location.href});return}
-  if(liffReady&&liff.isApiAvailable("shareTargetPicker")){try{const r=await liff.shareTargetPicker(rptMsg(id,name));if(r)toast("健檢卡片已送出，記得另外傳查看碼");}catch(e){toast("分享沒有完成，請再試一次");}return}
+  if(liffReady&&liff.isApiAvailable("shareTargetPicker")){try{const r=await liff.shareTargetPicker(rptMsg(id,hk));if(r)toast("健檢卡片已送出，記得另外傳查看碼");}catch(e){toast("分享沒有完成，請再試一次");}return}
   toast("請在 LINE 裡打開這張名片再分享");}
 async function share(k){
   await liffInit;

@@ -42,7 +42,8 @@ section{padding:0 16px;margin-top:22px}section>h3{font-size:17px;margin:0 0 4px 
 .cov{display:grid;grid-template-columns:10px 1fr auto;gap:0 12px;align-items:start;padding:14px 16px;border-top:1px solid var(--line)}.cov:first-child{border-top:0}
 .dot{width:10px;height:10px;border-radius:50%;margin-top:8px}.ok .dot{background:var(--ok)}.look .dot{background:var(--look)}.none .dot{background:var(--none)}
 .cov .t{font-weight:700}.cov .d{color:var(--sub);font-size:13px;line-height:1.5;margin-top:2px}
-.cov .v{text-align:right;font-size:20px;font-weight:600;line-height:1.2;max-width:46%}
+.cov .v{text-align:right;font-size:20px;font-weight:600;line-height:1.2;white-space:nowrap}
+.cov .v.long{font-size:15px}
 .cov .v small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:11.5px;font-weight:500;color:var(--sub)}
 .none .v{color:var(--none);font-size:15px;font-family:"Noto Sans TC",sans-serif;font-weight:700;padding-top:3px}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
@@ -118,7 +119,7 @@ function draw(){const s=SNAP,a=s.agent||{},m=s.members[CUR];const exp=new Date(s
     <h2>${esc(m.name)}的保障健檢<small>${m.age!==""?esc(m.age)+" 歲":""}${m.gender?"・"+esc(m.gender):""}</small></h2>
     <div class="facts"><div><b class="num">${m.nMain}</b>張保單（${m.nItem} 項）</div><div><b class="num">${wan(m.premNow)}</b>今年保費</div>${ciRow&&ciRow.head?`<div><b class="num">${esc(ciRow.head)}</b>重大傷病</div>`:""}</div>
     <div class="snap">${d8(cr)} 整理的資料快照・${d8(exp)} 後自動失效</div></div>
-  <section><h3>保障一覽</h3><p class="lead">把所有保單的給付加總，換成生病、受傷時能領的金額。</p><div class="sheet">${m.rows.map(r=>`<div class="cov ${r.st}"><span class="dot"></span><div><div class="t">${esc(r.cat)}${r.st==="look"?'<span class="tag">可再檢視</span>':r.st==="none"?'<span class="tag">尚無保障</span>':""}</div><div class="d">${r.note?esc(r.note):r.st==="none"?"目前沒有這類給付":esc([r.headL].concat(r.detail||[]).filter(Boolean).join("；"))}</div></div><div class="v ${r.st==="ok"?"num":""}">${r.st==="ok"?esc(r.head):r.st==="look"?"—":"尚無"}</div></div>`).join("")}</div>
+  <section><h3>保障一覽</h3><p class="lead">把所有保單的給付加總，換成生病、受傷時能領的金額。</p><div class="sheet">${m.rows.map(r=>`<div class="cov ${r.st}"><span class="dot"></span><div><div class="t">${esc(r.cat)}${r.st==="look"?'<span class="tag">可再檢視</span>':r.st==="none"?'<span class="tag">尚無保障</span>':""}</div><div class="d">${r.note?esc(r.note):r.st==="none"?"目前沒有這類給付":esc([r.headL].concat(r.detail||[]).filter(Boolean).join("；"))}</div></div><div class="v ${r.st==="ok"?"num":""} ${r.st==="ok"&&String(r.head).length>7?"long":""}">${r.st==="ok"?esc(String(r.head).replace(/\s*[~～]\s*/,"～")):r.st==="look"?"—":"尚無"}</div></div>`).join("")}</div>
     <div class="legend"><span><i style="background:var(--ok)"></i>已有保障</span><span><i style="background:var(--look)"></i>可再檢視</span><span><i style="background:var(--none)"></i>尚無保障</span></div></section>`;
   if(m.prem&&m.prem.length>1)h+=`<section><h3>未來每年要繳多少</h3><p class="lead">醫療附約一年一約，保費會隨年齡調整；有繳費年期的保單繳完就停。</p><div class="sheet"><div class="terrain">${chart(m.prem)}</div></div></section>`;
   const tot=m.pols.reduce((a,c)=>a+c.list.reduce((b,g)=>b+g.main.prem+g.riders.reduce((x,r)=>x+r.prem,0),0),0);
@@ -130,8 +131,8 @@ function draw(){const s=SNAP,a=s.agent||{},m=s.members[CUR];const exp=new Date(s
 function chart(P){const W=360,H=200,L=34,R=8,T=16,B=26;const max=Math.max(...P.map(x=>x[1]))*1.12||1;const n=P.length;
   const xs=i=>L+(W-L-R)*i/(n-1),ys=v=>T+(H-T-B)*(1-v/max);let d=`M${xs(0)},${ys(0)}V${ys(P[0][1])}`;P.forEach((p,i)=>{if(i)d+=`H${xs(i)}V${ys(p[1])}`});
   const area=d+`H${xs(n-1)}V${ys(0)}Z`;let g="";const step=max>200000?100000:max>60000?50000:max>20000?10000:5000;for(let v=0;v<=max;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="#DCE3EA"/><text x="${L-6}" y="${ys(v)+4}" text-anchor="end" font-size="10" fill="#5E6B78">${v?wan(v):"0"}</text>`;
-  P.forEach((p,i)=>{if(p[0]%10===0)g+=`<text x="${xs(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#5E6B78">${p[0]}歲</text>`});
-  let hi=0;P.forEach((p,i)=>{if(i>0&&p[1]>P[hi][1])hi=i});const last=n-1;
+  P.forEach((p,i)=>{if(p[0]%10===0)g+=`<text x="${xs(i)}" y="${H-8}" text-anchor="${i>n-4?"end":"middle"}" font-size="10" fill="#5E6B78">${p[0]}歲</text>`});
+  let lo=0;P.forEach((p,i)=>{if(p[1]<P[lo][1])lo=i});let hi=lo;P.forEach((p,i)=>{if(i>lo&&p[1]>P[hi][1])hi=i});if(hi===lo){hi=0;P.forEach((p,i)=>{if(p[1]>P[hi][1])hi=i})}
   const mk=(i,txt,col)=>`<circle cx="${xs(i)}" cy="${ys(P[i][1])}" r="3.5" fill="#fff" stroke="${col}" stroke-width="2"/><text x="${xs(i)+(i>n*.6?-6:6)}" y="${ys(P[i][1])-8}" text-anchor="${i>n*.6?"end":"start"}" font-size="11" fill="${col}" font-weight="700">${txt}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="每年保費走勢"><g>${g}</g><path d="${area}" fill="#24496E" opacity=".14"/><path d="${d}" fill="none" stroke="#24496E" stroke-width="2"/><line x1="${xs(0)}" x2="${xs(0)}" y1="${T}" y2="${ys(0)}" stroke="#16324F" stroke-dasharray="3 3"/><text x="${xs(0)+4}" y="${T+8}" font-size="10" fill="#16324F" font-weight="700">今年</text>${hi>0?mk(hi,P[hi][0]+"歲 "+wan(P[hi][1]),"#C98A12"):""}</svg>`}
 load();
